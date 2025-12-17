@@ -1,0 +1,5 @@
+{
+  "name": "Nexus Search Agent",
+  "description": "An intelligent, privacy-focused research assistant powered by Gemini 2.5 and Google Search grounding to provide real-time, accurate, and sourced information.",
+  "requestFramePermissions": []
+}

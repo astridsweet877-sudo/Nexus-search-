@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Moon, Sun, Trash2, Bot, Sparkles, Brain, Zap } from 'lucide-react';
+import { X, Moon, Sun, Trash2, Bot, Sparkles, Brain, Zap, Gauge } from 'lucide-react';
 import { Theme, BotIcon } from '../types';
 
 interface SettingsMenuProps {
@@ -11,6 +11,8 @@ interface SettingsMenuProps {
   setBotIcon: (i: BotIcon) => void;
   onClearChat: () => void;
   username: string;
+  fastMode: boolean;
+  setFastMode: (enabled: boolean) => void;
 }
 
 export const SettingsMenu: React.FC<SettingsMenuProps> = ({
@@ -21,7 +23,9 @@ export const SettingsMenu: React.FC<SettingsMenuProps> = ({
   botIcon,
   setBotIcon,
   onClearChat,
-  username
+  username,
+  fastMode,
+  setFastMode
 }) => {
   if (!isOpen) return null;
 
@@ -60,6 +64,32 @@ export const SettingsMenu: React.FC<SettingsMenuProps> = ({
              <div className="font-mono text-indigo-600 dark:text-indigo-400 font-medium truncate">
                 {username || 'Anonymous'}
              </div>
+          </div>
+
+          {/* Model Config */}
+          <div>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">Model Mode</h3>
+            <button
+               onClick={() => setFastMode(!fastMode)}
+               className={`w-full flex items-center justify-between p-3 rounded-xl border transition-all ${
+                 fastMode 
+                   ? 'bg-amber-50 border-amber-200 dark:bg-amber-900/20 dark:border-amber-800' 
+                   : 'bg-white border-slate-200 dark:bg-slate-800 dark:border-slate-700'
+               }`}
+            >
+               <div className="flex items-center gap-3">
+                 <div className={`p-2 rounded-lg ${fastMode ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-500'}`}>
+                   <Gauge className="w-4 h-4" />
+                 </div>
+                 <div className="text-left">
+                   <div className={`text-sm font-medium ${fastMode ? 'text-amber-900 dark:text-amber-100' : 'text-slate-700 dark:text-slate-200'}`}>Fast Response</div>
+                   <div className="text-[10px] text-slate-400">Low latency (Lite Model)</div>
+                 </div>
+               </div>
+               <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${fastMode ? 'border-amber-500 bg-amber-500' : 'border-slate-300'}`}>
+                  {fastMode && <div className="w-2 h-2 rounded-full bg-white" />}
+               </div>
+            </button>
           </div>
 
           {/* Theme Toggle */}

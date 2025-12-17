@@ -3,22 +3,9 @@ export interface SearchSource {
   title: string;
 }
 
-export interface GroundingMetadata {
-  groundingChunks?: Array<{
-    web?: {
-      uri: string;
-      title: string;
-    };
-  }>;
-  groundingSupports?: Array<{
-    segment: {
-      startIndex: number;
-      endIndex: number;
-    };
-    groundingChunkIndices: number[];
-    confidenceScores: number[];
-  }>;
-  webSearchQueries?: string[];
+export interface Attachment {
+  mimeType: string;
+  data: string; // base64
 }
 
 export interface Message {
@@ -26,8 +13,13 @@ export interface Message {
   role: 'user' | 'model';
   text: string;
   sources?: SearchSource[];
+  mapSources?: SearchSource[]; // Specific for Google Maps results
+  image?: string; // Generated or edited image
+  video?: string; // Generated video URI
+  attachment?: Attachment; // User uploaded attachment
   timestamp: number;
   isError?: boolean;
+  feedback?: 'up' | 'down';
 }
 
 export type Theme = 'light' | 'dark';
@@ -37,4 +29,5 @@ export interface UserSettings {
   theme: Theme;
   botIcon: BotIcon;
   username: string;
+  fastMode: boolean;
 }
